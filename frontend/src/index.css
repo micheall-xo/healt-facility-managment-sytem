@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: linear-gradient(
+    180deg,
+    rgba(252, 250, 255, 1) 0%,
+    rgba(247, 244, 255, 1) 48%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  --ink: #0f172a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Aptos, "Trebuchet MS", sans-serif;
+  background: radial-gradient(circle at top left, rgba(139, 92, 246, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(196, 181, 253, 0.24), transparent 24%),
+    var(--canvas);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+@layer components {
+  .panel {
+    @apply rounded-[2rem] border border-white/70 bg-white/75 shadow-float backdrop-blur;
+  }
+
+  .label {
+    @apply mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-slate-500;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-violet-700 focus:ring-4 focus:ring-violet-100;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-violet-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-800 disabled:cursor-not-allowed disabled:bg-violet-400;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border border-violet-200 bg-white px-5 py-3 text-sm font-semibold text-violet-700 transition hover:border-violet-300 hover:bg-violet-50;
+  }
+
+  .hint-card {
+    @apply rounded-3xl border border-white/70 bg-white/55 p-4 backdrop-blur;
+  }
+}
